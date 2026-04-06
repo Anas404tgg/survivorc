@@ -1,0 +1,82 @@
+SurvivorC - Simulated Clean Git History
+
+Repository bootstrap
+1) git init
+2) git add .
+3) git commit -m "chore: initialize SurvivorC project"
+
+Suggested commit timeline
+1) chore: initialize SurvivorC project
+   - create folders: src, assets
+   - add base README skeleton
+
+2) feat: add core modular structure
+   - add game, ui, memory, utils module headers/sources
+   - wire module interfaces
+
+3) feat: implement player system
+   - movement input (WASD + arrows)
+   - shooting cooldown state
+   - player hp and damage handling
+
+4) feat: implement bullet system
+   - dynamic bullet array
+   - spawn/update/draw/destroy
+   - out-of-bounds cleanup
+
+5) feat: implement enemies and AI
+   - chaser, fast, tank types
+   - enemy dynamic array and rendering
+   - AI direction and behavior per type
+
+6) feat: implement collision system
+   - bullet-enemy collision and scoring
+   - enemy-player collision and damage
+   - safe swap-remove iteration
+
+7) feat: add game states and UI flow
+   - MENU -> PLAYING -> GAME_OVER
+   - HUD with score/hp/time/level
+   - restart and menu navigation
+
+8) feat: improve difficulty scaling
+   - time-based spawn interval reduction
+   - increased spawn batch and enemy composition pressure
+
+9) fix: clean up memory lifecycle for memory checker
+   - tracked allocations via memory tracker
+   - centralized destruction order and final cleanup
+
+10) docs: add Makefile and full README
+   - strict build flags and Windows link flags
+   - run instructions, Dr. Memory, evaluation checklist
+
+Typical command sequence during development
+1) git add src/main.c src/game.c src/game.h
+2) git commit -m "feat: add main loop and game state handling"
+3) git add src/player.c src/player.h src/bullet.c src/bullet.h
+4) git commit -m "feat: implement player and projectile systems"
+5) git add src/enemy.c src/enemy.h src/ai.c src/ai.h
+6) git commit -m "feat: add enemies and AI behavior"
+7) git add src/collision.c src/collision.h src/memory.c src/memory.h
+8) git commit -m "fix: enforce safe collision removal and memory tracking"
+9) git add src/ui.c src/ui.h README.md Makefile
+10) git commit -m "docs: finalize ui, build scripts, and documentation"
+
+Remote setup and push
+1) git branch -M main
+2) git remote add origin https://github.com/<your-username>/SurvivorC.git
+3) git push -u origin main
+
+Collaborator invitation instructions (GitHub)
+1) Open repository on GitHub.
+2) Go to Settings -> Collaborators and teams.
+3) Click Add people.
+4) Enter collaborator GitHub username or email.
+5) Select permission level (Read / Write / Maintain).
+6) Send invite and wait for acceptance.
+
+Recommended release tags
+- v0.1.0: base architecture
+- v0.5.0: complete gameplay loop
+- v1.0.0: submission-ready, memory-check clean
